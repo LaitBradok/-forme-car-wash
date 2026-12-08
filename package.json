@@ -1,0 +1,10 @@
+{
+  "name": "forme-telegram-bookings",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FORME car care website with Telegram booking notifications",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "express": "^4.21.2" }
+}

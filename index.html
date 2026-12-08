@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f1eee8">
+  <title>FORME — Automotive Care Studio</title>
+  <meta name="description" content="FORME — студия ухода за автомобилем. Детейлинг, мойка и защита кузова.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--paper:#f1eee8;--ink:#171816;--muted:#777870;--orange:#f15a24;--line:rgba(23,24,22,.18)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif}
+    a{color:inherit;text-decoration:none}button{font:inherit}.wrap{width:min(1360px,calc(100% - 72px));margin:auto}
+    .topline{height:42px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#62635d}
+    header{height:88px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .logo{font:800 28px Manrope,sans-serif;letter-spacing:-.09em}.logo span{color:var(--orange)}
+    nav{display:flex;gap:34px;font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+    .nav-cta{border:1px solid var(--ink);padding:13px 18px;font-size:11px;text-transform:uppercase;letter-spacing:.08em;transition:.25s}
+    .nav-cta:hover{background:var(--ink);color:var(--paper)}
+    .hero{padding:72px 0 42px;display:grid;grid-template-columns:1fr 1.05fr;gap:42px;align-items:end}
+    .eyebrow{font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--orange);font-weight:700}
+    h1{font:500 clamp(62px,8.5vw,132px)/.88 Manrope,sans-serif;letter-spacing:-.095em;margin:28px 0 26px;max-width:680px}
+    h1 em{font-style:normal;color:var(--orange)}
+    .hero-copy{display:flex;align-items:end;justify-content:space-between;gap:24px}
+    .hero-copy p{font-size:14px;line-height:1.65;color:#62635d;max-width:310px;margin:0}
+    .round-link{width:72px;height:72px;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-size:24px;flex-shrink:0;transition:.3s}
+    .round-link:hover{background:var(--orange);border-color:var(--orange);color:white;transform:rotate(45deg)}
+    .hero-image{height:570px;position:relative;overflow:hidden;background:#262927}
+    .hero-image img{width:100%;height:100%;object-fit:cover;filter:saturate(.75);transition:transform 1.2s}
+    .hero-image:hover img{transform:scale(1.035)}
+    .image-label{position:absolute;bottom:22px;left:24px;color:white;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+    .image-index{position:absolute;right:24px;top:24px;color:white;font:500 12px Manrope}
+    .ticker{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:56px 0 110px;padding:17px 0;white-space:nowrap}
+    .ticker-track{display:inline-flex;gap:36px;animation:marquee 28s linear infinite;font:700 12px Manrope;letter-spacing:.16em;text-transform:uppercase}
+    .ticker-track span{color:var(--orange)}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    section{padding:0 0 120px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:42px}
+    .section-no{font-size:11px;color:var(--orange);letter-spacing:.14em}
+    h2{font:500 clamp(42px,6vw,78px)/.95 Manrope;letter-spacing:-.075em;margin:16px 0 0}
+    .section-note{font-size:12px;color:var(--muted);max-width:220px;line-height:1.6}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink)}
+    .service{padding:25px 24px 28px 0;border-bottom:1px solid var(--line);min-height:230px;position:relative}
+    .service+.service{padding-left:24px;border-left:1px solid var(--line)}
+    .service-num{font-size:10px;color:var(--orange);letter-spacing:.1em}
+    .service h3{font:600 25px Manrope;letter-spacing:-.05em;margin:34px 0 12px}
+    .service p{font-size:12px;line-height:1.65;color:var(--muted);max-width:290px;margin:0}
+    .service-price{position:absolute;right:24px;bottom:27px;font-size:12px}
+    .gallery{display:grid;grid-template-columns:1.2fr .8fr;gap:14px}
+    .gallery figure{margin:0;overflow:hidden;background:#d3d0c8;position:relative}
+    .gallery figure:first-child{height:570px}.gallery figure:last-child{height:390px;margin-top:100px}
+    .gallery img{width:100%;height:100%;object-fit:cover;transition:transform .8s;filter:saturate(.78)}
+    .gallery figure:hover img{transform:scale(1.04)}
+    .gallery figcaption{position:absolute;bottom:18px;left:20px;color:white;font-size:10px;text-transform:uppercase;letter-spacing:.14em}
+    .pricing{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+    .price-intro p{font-size:13px;line-height:1.7;color:var(--muted);max-width:290px;margin-top:28px}
+    .price-list{border-top:1px solid var(--ink)}
+    .price-row{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);font-size:13px}
+    .price-row strong{font-weight:600}.price-row span{color:var(--muted);white-space:nowrap}
+    .about{background:#1b1d1b;color:var(--paper);padding:90px 0}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .about h2{font-size:clamp(48px,6vw,82px)}.about p{color:#aaa99f;font-size:13px;line-height:1.8;max-width:440px}
+    .about-mark{font:800 clamp(100px,19vw,260px)/.8 Manrope;letter-spacing:-.12em;color:var(--orange);text-align:right}
+    .contact{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+    .contact-copy p{font-size:13px;color:var(--muted);line-height:1.7;max-width:330px;margin-top:26px}
+    form{display:grid;gap:18px}
+    input,select,textarea{width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;padding:15px 0;font:13px 'DM Sans';color:var(--ink);outline:none;border-radius:0}
+    input:focus,select:focus,textarea:focus{border-color:var(--orange)}textarea{resize:vertical;min-height:70px}
+    .submit{margin-top:12px;background:var(--orange);border:0;color:white;padding:18px 22px;text-align:left;text-transform:uppercase;letter-spacing:.1em;font-size:11px;cursor:pointer;display:flex;justify-content:space-between;transition:.25s}
+    .submit:hover{background:var(--ink)}
+    footer{border-top:1px solid var(--line);padding:28px 0 36px;display:flex;justify-content:space-between;gap:20px;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:800px){.wrap{width:calc(100% - 38px)}.topline{font-size:8px}.topline .hide-mobile{display:none}header{height:70px}nav{display:none}.logo{font-size:25px}.nav-cta{padding:11px 12px;font-size:9px}
+      .hero{padding:50px 0 26px;grid-template-columns:1fr;gap:30px}.hero h1{font-size:clamp(62px,17vw,100px);margin:23px 0}.hero-copy{align-items:center}.hero-image{height:440px}.ticker{margin:42px 0 76px}
+      section{padding-bottom:82px}.section-head{align-items:start;gap:18px}.section-note{max-width:140px;font-size:10px}.services{grid-template-columns:1fr}.service{min-height:190px;padding:22px 0}.service+.service{padding-left:0;border-left:0}.service h3{margin:24px 0 10px}.service-price{right:0;bottom:24px}
+      .gallery{grid-template-columns:1fr;gap:12px}.gallery figure:first-child{height:420px}.gallery figure:last-child{height:320px;margin:0 0 0 18%}
+      .pricing{grid-template-columns:1fr;gap:32px}.price-intro p{margin-top:18px}.about{padding:70px 0}.about-grid{grid-template-columns:1fr;gap:30px}.about-mark{text-align:left;font-size:38vw}
+      .contact{grid-template-columns:1fr;gap:34px}footer{flex-direction:column;gap:10px}
+    }
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topline"><span>Automotive care studio / Since 2024</span><span class="hide-mobile">Precision in every detail</span><span>Mon — Sat / 09:00 — 20:00</span></div>
+    <header>
+      <a class="logo" href="#">FORME<span>.</span></a>
+      <nav><a href="#services">Услуги</a><a href="#work">Работы</a><a href="#studio">Студия</a><a href="#contact">Контакты</a></nav>
+      <a class="nav-cta" href="#contact">Записаться ↗</a>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">01 / Уход за автомобилем нового уровня</div>
+          <h1>Чистота<br>имеет <em>форму.</em></h1>
+          <div class="hero-copy"><p>Детейлинг и эстетический уход, где важна каждая поверхность, линия и деталь.</p><a class="round-link" href="#services" aria-label="К услугам">↘</a></div>
+        </div>
+        <div class="hero-image"><img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1500&q=85" alt="Автомобиль в студии детейлинга"><span class="image-index">01 — 04</span><span class="image-label">Care, without compromise</span></div>
+      </div>
+    </main>
+  </div>
+  <div class="ticker"><div class="ticker-track"><span>FORME STUDIO</span> DETAILING — PROTECTION — FINISH <span>FORME STUDIO</span> DETAILING — PROTECTION — FINISH <span>FORME STUDIO</span> DETAILING — PROTECTION — FINISH <span>FORME STUDIO</span> DETAILING — PROTECTION — FINISH</div></div>
+  <div class="wrap">
+    <section id="services" class="reveal">
+      <div class="section-head"><div><div class="section-no">02 / Что мы делаем</div><h2>Уход по<br>существу.</h2></div><div class="section-note">Не просто чистый автомобиль. Правильное состояние каждой детали.</div></div>
+      <div class="services">
+        <article class="service"><div class="service-num">01 / EXTERIOR</div><h3>Детейлинг-мойка</h3><p>Бережная многоэтапная очистка кузова, дисков, стёкол и труднодоступных зон.</p><div class="service-price">от 3 500 ₽</div></article>
+        <article class="service"><div class="service-num">02 / INTERIOR</div><h3>Уход за салоном</h3><p>Глубокая очистка материалов, деликатная работа с кожей и текстилем.</p><div class="service-price">от 5 000 ₽</div></article>
+        <article class="service"><div class="service-num">03 / PROTECTION</div><h3>Защита кузова</h3><p>Полировка и защитные составы для блеска, глубины цвета и простого ухода.</p><div class="service-price">от 8 000 ₽</div></article>
+      </div>
+    </section>
+    <section id="work" class="reveal">
+      <div class="section-head"><div><div class="section-no">03 / Внимание к деталям</div><h2>Работа<br>говорит.</h2></div><div class="section-note">Чистые линии. Точные движения. Результат, который видно.</div></div>
+      <div class="gallery">
+        <figure><img src="https://images.unsplash.com/photo-1603386329225-868f9b1ee6c9?auto=format&fit=crop&w=1300&q=85" alt="Детальная мойка автомобиля"><figcaption>01 / Surface treatment</figcaption></figure>
+        <figure><img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=85" alt="Детали автомобиля"><figcaption>02 / The details matter</figcaption></figure>
+      </div>
+    </section>
+    <section id="prices" class="pricing reveal">
+      <div class="price-intro"><div class="section-no">04 / Прозрачный подход</div><h2>Без<br>сюрпризов.</h2><p>Итоговая стоимость зависит от размера и состояния автомобиля. Перед началом работ согласуем объём и цену.</p></div>
+      <div class="price-list">
+        <div class="price-row"><strong>Комплексная мойка</strong><span>от 3 500 ₽</span></div>
+        <div class="price-row"><strong>Химчистка салона</strong><span>от 12 000 ₽</span></div>
+        <div class="price-row"><strong>Одноэтапная полировка</strong><span>от 15 000 ₽</span></div>
+        <div class="price-row"><strong>Керамическое покрытие</strong><span>от 25 000 ₽</span></div>
+        <div class="price-row"><strong>Антидождь / стёкла</strong><span>от 2 000 ₽</span></div>
+      </div>
+    </section>
+  </div>
+  <section id="studio" class="about reveal"><div class="wrap about-grid"><div><div class="section-no">05 / О студии</div><h2>Меньше шума.<br>Больше <span style="color:var(--orange)">точности.</span></h2><p>FORME — пространство для тех, кто ценит автомобиль не только за движение. Мы работаем аккуратно, используем профессиональные материалы и уделяем внимание тому, что обычно остаётся незамеченным.</p></div><div class="about-mark">F.</div></div></section>
+  <div class="wrap">
+    <section id="contact" class="contact reveal">
+      <div class="contact-copy"><div class="section-no">06 / Запись в студию</div><h2>Ваш ход.</h2><p>Оставьте контакты и коротко опишите задачу. Мы свяжемся с вами и подберём удобное время.</p><p><strong>+7 (900) 000-00-00</strong><br>Москва, адрес студии уточняется</p></div>
+      <form id="booking">
+        <input name="name" placeholder="Ваше имя" required>
+        <input name="phone" type="tel" placeholder="Номер телефона" required>
+        <select name="service" required><option value="" disabled selected>Выберите услугу</option><option>Детейлинг-мойка</option><option>Уход за салоном</option><option>Защита кузова</option><option>Нужна консультация</option></select>
+        <textarea name="message" placeholder="Марка автомобиля и комментарий (необязательно)"></textarea>
+        <button class="submit" type="submit"><span>Отправить заявку</span><span>↗</span></button>
+        <small id="form-note" style="color:#777870;font-size:11px;line-height:1.5">Демонстрационная форма: заявка не отправляется на сервер.</small>
+      </form>
+    </section>
+    <footer><span>© FORME Automotive Care Studio</span><span>Made for those who notice</span><a href="#">Наверх ↑</a></footer>
+  </div>
+  <script>
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {threshold: 0.12});
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.getElementById('booking').addEventListener('submit', async event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const buttonText = document.querySelector('.submit span:first-child');
+      const note = document.getElementById('form-note');
+      const payload = Object.fromEntries(new FormData(form).entries());
+      buttonText.textContent = 'Отправляем…';
+      note.textContent = 'Подождите, отправляем заявку.';
+      try {
+        const response = await fetch('/api/booking', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/json'},
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || 'Не удалось отправить заявку');
+        note.textContent = 'Заявка отправлена. Мы скоро свяжемся с вами.';
+        buttonText.textContent = 'Отправлено ✓';
+        form.reset();
+      } catch (error) {
+        note.textContent = 'Не удалось отправить заявку. Попробуйте позже или свяжитесь с нами по телефону.';
+        buttonText.textContent = 'Повторить отправку';
+      }
+    });
+  </script>
+</body>
+</html>
